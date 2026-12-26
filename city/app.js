@@ -3,6 +3,8 @@ const express = require("express");
 const app = express();
 
 app.set('view engine', 'ejs');
+// どこから起動しても，このフォルダの views と public を使う
+app.set('views', __dirname + '/views');
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));
 
@@ -53,7 +55,7 @@ app.post("/city", (req, res) => {
   const pref = req.body.pref;
   const name = req.body.name;
   const feature = req.body.feature;
-  const population = Number( req.body.population );
+  const population = Number(req.body.population);
   const gone = req.body.gone;
   city.push( { id: id, pref: pref, name: name, feature: feature, population: population, gone: gone } );
   console.log( city );
@@ -75,7 +77,7 @@ app.post("/city/update/:number", (req, res) => {
   city[req.params.number].pref = req.body.pref;
   city[req.params.number].name = req.body.name;
   city[req.params.number].feature = req.body.feature;
-  city[req.params.number].population = Number( req.body.population );
+  city[req.params.number].population = Number(req.body.population);
   city[req.params.number].gone = req.body.gone;
   console.log( city );
   res.redirect('/city');

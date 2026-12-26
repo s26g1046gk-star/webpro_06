@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>学園の新規登録</title>
+</head>
+<body>
+    <h2>学園の新規登録</h2>
+    <form action="/school" method="POST">
+        <label for="name">学園名：</label>
+        <input type="text" name="name" id="name" required><br>
+        <label for="council">生徒会：</label>
+        <input type="text" name="council" id="council"><br>
+        <label for="students">実装生徒数：</label>
+        <input type="number" name="students" id="students" min="0">人（分からなければ空欄）<br>
+        <label for="motif">モチーフの国：</label>
+        <input type="text" name="motif" id="motif"><br>
+        <label for="favorite">開発者が好きな生徒：</label>
+        <input type="text" name="favorite" id="favorite"><br>
+        <input type="submit" value="登録">
+    </form>
+    <a href="/school">一覧に戻る</a>
+</body>
+</html>

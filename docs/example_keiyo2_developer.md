@@ -10,7 +10,9 @@
 - サーバ：Node.js + Express
 - 画面の作成：EJS（テンプレートエンジン）
 - データの保存：サーバのプログラム内の変数 `station2`（データベースは使わない）
-- プログラム：`app5.js`（先頭に `"use strict";` を付けている）
+- プログラム：`keiyo2/app.js`（先頭に `"use strict";` を付けている）．授業の `app5.js` から京葉線の部分だけを取り出したもの
+- 画面のファイル：`keiyo2/views/`（EJS），`keiyo2/public/`（HTML）
+- 起動方法：`node keiyo2/app.js`（ポート8080）
 
 この文書の読者は，このプログラムを改良しようとする開発者（自分を含む）を想定している．
 
@@ -68,13 +70,13 @@ stateDiagram-v2
 
 機能 | メソッド | リソース名 | 表示するファイル・処理後の表示
 -|-|-|-
-一覧表示 | GET | /keiyo2 | views/keiyo2.ejs
-追加画面 | GET | /keiyo2/create | /public/keiyo2_new.html にリダイレクト
-登録処理 | POST | /keiyo2 | views/keiyo2.ejs（一覧）を表示
-詳細表示 | GET | /keiyo2/:number | views/keiyo2_detail.ejs
-編集画面 | GET | /keiyo2/edit/:number | views/keiyo2_edit.ejs
+一覧表示 | GET | /keiyo2 | keiyo2/views/keiyo2.ejs
+追加画面 | GET | /keiyo2/create | /public/keiyo2_new.html にリダイレクト（実体は keiyo2/public/keiyo2_new.html）
+登録処理 | POST | /keiyo2 | keiyo2/views/keiyo2.ejs（一覧）を表示
+詳細表示 | GET | /keiyo2/:number | keiyo2/views/keiyo2_detail.ejs
+編集画面 | GET | /keiyo2/edit/:number | keiyo2/views/keiyo2_edit.ejs
 更新処理 | POST | /keiyo2/update/:number | /keiyo2 にリダイレクト
-削除確認画面 | GET | /keiyo2/delete/:number | views/keiyo2_delete.ejs
+削除確認画面 | GET | /keiyo2/delete/:number | keiyo2/views/keiyo2_delete.ejs
 削除処理 | POST | /keiyo2/delete/:number | /keiyo2 にリダイレクト
 
 データを表示するだけの操作は GET，データを変更する操作は POST とした．
