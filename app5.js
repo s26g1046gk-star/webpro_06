@@ -106,17 +106,20 @@ app.get("/keiyo2/:number", (req, res) => {
 });
 
 app.get("/keiyo2/delete/:number", (req, res) => {
-  // 本来は削除の確認ページを表示する
-  // 本来は削除する番号が存在するか厳重にチェックする
-  // 本来ならここにDBとのやり取りが入る
-
-  station2.splice( req.params.number, 1 );
-  res.redirect('/keiyo2' );
+  const number = req.params.number;
+  res.render('keiyo2_delete', {id: number, data: station2[number]});
 });
+
+
+app.post("/keiyo2/delete/:number", (req, res) =>{
+  station2.splice(req.params.number,1);
+  res.redirect('/keiyo2');
+ }
+);
 
 app.post("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  const id = station2.length + 1;
+  const id = Math.max(0, ...station2.map(s => s.id)) + 1;
   const code = req.body.code;
   const name = req.body.name;
   const change = req.body.change;
