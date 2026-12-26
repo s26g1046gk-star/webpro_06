@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>都市の新規登録</title>
+</head>
+<body>
+    <h2>都市の新規登録</h2>
+    <form action="/city" method="POST">
+        <label for="pref">都道府県：</label>
+        <input type="text" name="pref" id="pref" required><br>
+        <label for="name">都市名：</label>
+        <input type="text" name="name" id="name" required><br>
+        <label for="feature">名物：</label>
+        <input type="text" name="feature" id="feature"><br>
+        <label for="population">人口：</label>
+        <input type="number" name="population" id="population" required>万人<br>
+        <br>行ったことがあるか：
+        <label><input type="radio" name="gone" value="あり" required>あり</label>
+        <label><input type="radio" name="gone" value="なし">なし</label><br>
+        <input type="submit" value="登録">
+    </form>
+    <a href="/city">一覧に戻る</a>
+</body>
+</html>

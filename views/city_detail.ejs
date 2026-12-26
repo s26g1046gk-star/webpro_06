@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>都道府県</td><td><%= data.pref %></td></tr>
+    <tr><td>都市名</td><td><%= data.name %></td></tr>
+    <tr><td>名物</td><td><%= data.feature %></td></tr>
+    <tr><td>人口</td><td><%= data.population %>万人</td></tr>
+    <tr><td>行ったことがあるか</td><td><%= data.gone %></td></tr>
+  </table>
+  <a href="/city/edit/<%= id %>">編集</a>
+  <a href="/city/delete/<%= id %>">削除</a>
+  <a href="/city">一覧に戻る</a>
+</body>
+</html>

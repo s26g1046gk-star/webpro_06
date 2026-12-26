@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>日本の主要都市</title>
+</head>
+<body>
+  <h2>日本の主要都市の一覧</h2>
+  <table>
+    <tr><th>ID</th><th>県</th><th>都市名</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><%= row.pref %></td>
+        <td><a href="/city/<%= number %>"><%= row.name %></a></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/city/create">追加</a>
+</body>
+</html>
