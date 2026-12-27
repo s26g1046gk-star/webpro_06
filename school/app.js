@@ -10,7 +10,7 @@ app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));
 
 // students（実装生徒数）：日本版でプレイアブルとして実装されている生徒の人数（衣装違いは同じ生徒として1人．2026年12月26日時点）
-// 分からない学園は null にする（画面では「不明」と表示）
+// 分からない場合は空欄のままにする
 let school = [
   { id:1, name:"トリニティ総合学園", council:"ティーパーティー", students:28, motif:"イギリス", favorite:"柚鳥ナツ" },
   { id:2, name:"ミレニアムサイエンススクール", council:"セミナー", students:25, motif:"ニューヨーク（推定）", favorite:"飛鳥馬トキ" },
@@ -21,12 +21,6 @@ let school = [
   { id:7, name:"山海経高級中学校", council:"玄龍門", students:8, motif:"中国", favorite:"春原ココナ" },
   { id:8, name:"ワイルドハント芸術学院", council:"芸術評議会", students:9, motif:"イタリア（推定）", favorite:"白尾エリ" },
 ];
-
-// 実装生徒数の入力欄が空なら null（不明），数字があれば数値にする
-function toStudents( value ) {
-  if( value === undefined || value === "" ) return null;
-  return Number( value );
-}
 
 // 一覧
 app.get("/school", (req, res) => {
@@ -64,7 +58,7 @@ app.post("/school", (req, res) => {
   const id = Math.max(0, ...school.map(s => s.id)) + 1;
   const name = req.body.name;
   const council = req.body.council;
-  const students = toStudents( req.body.students );
+  const students = req.body.students;
   const motif = req.body.motif;
   const favorite = req.body.favorite;
   school.push( { id: id, name: name, council: council, students: students, motif: motif, favorite: favorite } );
@@ -86,7 +80,7 @@ app.post("/school/update/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   school[req.params.number].name = req.body.name;
   school[req.params.number].council = req.body.council;
-  school[req.params.number].students = toStudents( req.body.students );
+  school[req.params.number].students = req.body.students;
   school[req.params.number].motif = req.body.motif;
   school[req.params.number].favorite = req.body.favorite;
   console.log( school );

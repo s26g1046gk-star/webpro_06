@@ -14,8 +14,9 @@
       <tr><td>名物</td><td><input type="text" name="feature" value="<%= data.feature %>"></td></tr>
       <tr><td>人口</td><td><input type="number" name="population" value="<%= data.population %>">万人</td></tr>
       <tr><td>開発者が行ったことがあるか</td><td>
-         <label><input type="radio" name="gone" value="あり" <%= data.gone == "あり" ? "checked" : "" %>>あり</label>
-         <label><input type="radio" name="gone" value="なし" <%= data.gone == "なし" ? "checked" : "" %>>なし</label>
+         <label><input type="radio" name="gone" value="あり" required>あり</label>
+         <label><input type="radio" name="gone" value="なし">なし</label>
+         （今の値：<%= data.gone %>）
       </td></tr>
     </table>
     <input type="submit" value="登録">

@@ -1,0 +1,15 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の削除（C109 1日目）</h2>
+  <form action="/circle/delete/<%= id %>" method="POST">
+    <p><%= data.name %>を削除して良いですか？</p>
+    <input type="submit" value="削除">
+  </form>
+  <a href="/circle/<%= id %>">詳細に戻る</a>
+</body>
+</html>

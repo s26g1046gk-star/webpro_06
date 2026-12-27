@@ -1,0 +1,25 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>C109 1日目に行きたいサークル</title>
+</head>
+<body>
+  <h2>C109 1日目（12月29日）に行きたいサークルの一覧</h2>
+  <p>すべて1日目・東ホールのサークルです．</p>
+  <table>
+    <tr><th>ID</th><th>スペース番号</th><th>サークル名</th></tr>
+      <% let number = 0 %>
+      <% let total = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><%= row.space %></td>
+        <td><a href="/circle/<%= number %>"><%= row.name %></a></td></tr>
+        <% number += 1 %>
+        <% total += Number(row.price) %>
+      <% } %>
+  </table>
+  <p>合計金額：<%= total %>円</p>
+  <a href="/circle/create">追加</a>
+</body>
+</html>

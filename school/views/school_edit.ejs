@@ -11,7 +11,7 @@
       <tr><th>項目</th><th>データ</th></tr>
       <tr><td>学園名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
       <tr><td>生徒会</td><td><input type="text" name="council" value="<%= data.council %>"></td></tr>
-      <tr><td>実装生徒数</td><td><input type="number" name="students" min="0" value="<%= data.students == null ? "" : data.students %>">人（分からなければ空欄）</td></tr>
+      <tr><td>実装生徒数（人）</td><td><input type="number" name="students" min="0" value="<%= data.students %>">（分からなければ空欄）</td></tr>
       <tr><td>モチーフの国</td><td><input type="text" name="motif" value="<%= data.motif %>"></td></tr>
       <tr><td>開発者が好きな生徒</td><td><input type="text" name="favorite" value="<%= data.favorite %>"></td></tr>
     </table>

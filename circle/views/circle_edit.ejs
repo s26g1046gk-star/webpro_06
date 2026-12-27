@@ -1,0 +1,28 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の編集（C109 1日目）</h2>
+  <form action="/circle/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>サークル名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>作者名</td><td><input type="text" name="author" value="<%= data.author %>"></td></tr>
+      <tr><td>値段（円）</td><td><input type="number" name="price" value="<%= data.price %>"></td></tr>
+      <tr><td>スペース番号</td><td><input type="text" name="space" value="<%= data.space %>"></td></tr>
+      <tr><td>ジャンル</td><td><input type="text" name="genre" value="<%= data.genre %>"></td></tr>
+      <tr><td>島・壁・シャッター</td><td>
+         <label><input type="radio" name="place" value="島" required>島</label>
+         <label><input type="radio" name="place" value="壁">壁</label>
+         <label><input type="radio" name="place" value="シャッター">シャッター</label>
+         （今の値：<%= data.place %>）
+      </td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/circle/<%= id %>">詳細に戻る</a>
+</body>
+</html>

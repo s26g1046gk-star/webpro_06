@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>C109 1日目に行きたいサークルの新規登録</title>
+</head>
+<body>
+    <h2>C109 1日目に行きたいサークルの新規登録</h2>
+    <form action="/circle" method="POST">
+        <label for="name">サークル名：</label>
+        <input type="text" name="name" id="name" required><br>
+        <label for="author">作者名：</label>
+        <input type="text" name="author" id="author"><br>
+        <label for="price">値段（円）：</label>
+        <input type="number" name="price" id="price"><br>
+        <label for="space">スペース番号（例：東ア04ab）：</label>
+        <input type="text" name="space" id="space"><br>
+        <label for="genre">ジャンル：</label>
+        <input type="text" name="genre" id="genre"><br>
+        島・壁・シャッター：
+        <label><input type="radio" name="place" value="島" required>島</label>
+        <label><input type="radio" name="place" value="壁">壁</label>
+        <label><input type="radio" name="place" value="シャッター">シャッター</label><br>
+        <input type="submit" value="登録">
+    </form>
+    <a href="/circle">一覧に戻る</a>
+</body>
+</html>
